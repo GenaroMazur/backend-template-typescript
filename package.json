@@ -15,12 +15,15 @@
   "devDependencies": {
     "@eslint/js": "^9.31.0",
     "@jest/globals": "^30.0.5",
+    "@types/amqplib": "^0.10.7",
+    "@types/basic-auth": "^1.1.8",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
     "@types/jest": "^30.0.0",
-    "@types/amqplib": "^0.10.7",
     "@types/morgan": "^1.9.10",
     "@types/node": "^24.1.0",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui-express": "^4.1.8",
     "@typescript-eslint/eslint-plugin": "^8.38.0",
     "@typescript-eslint/parser": "^8.38.0",
     "eslint": "^9.31.0",
@@ -47,6 +50,7 @@
   },
   "dependencies": {
     "amqplib": "^0.10.8",
+    "basic-auth": "^2.0.1",
     "cors": "^2.8.5",
     "dotenv": "^17.2.1",
     "express": "^5.1.0",
@@ -54,6 +58,8 @@
     "ioredis": "^5.6.1",
     "mongoose": "^8.16.5",
     "morgan": "^1.10.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
     "winston": "^3.17.0"
   }
 }

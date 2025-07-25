@@ -5,7 +5,10 @@ import { CloseProcessCallback } from "./utils/closeProcess";
 import MongoConnection from "./infrastructure/database/MongoConnection";
 import RabbitMqConnection from "./infrastructure/queue/RabbitMqConnection";
 import RedisConnection from "./infrastructure/database/RedisConnection";
-import NotFoundController from "./infrastructure/http/NotFound.controller";
+import NotFoundController from "./infrastructure/http/controllers/NotFound.controller";
+import swagger from "./infrastructure/http/middlewares/swagger/swagger.middleware";
+import indexRouter from "./infrastructure/http/routes/index.router";
+import { swaggerAuth } from "./infrastructure/http/middlewares/swagger/swagger.auth";
 
 const application = Application.instance;
 
@@ -34,6 +37,14 @@ process.on("uncaughtException", CloseProcessCallback(application));
 process.on("SIGINT", CloseProcessCallback(application));
 process.on("SIGTERM", CloseProcessCallback(application));
 
+application.Server.application.use(
+    "/docs",
+    swaggerAuth,
+    swagger.serve,
+    swagger.setup
+);
+
+application.Server.application.use("/api/v1", indexRouter);
 application.Server.application.use(NotFoundController);
 
 application.start().catch(CloseProcessCallback(application));
