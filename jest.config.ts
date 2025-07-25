@@ -3,7 +3,8 @@
  * https://jestjs.io/docs/configuration
  */
 
-import type {Config} from 'jest';
+import type { Config } from "jest";
+
 const { createDefaultPreset } = require("ts-jest");
 
 const tsJestTransformCfg = createDefaultPreset().transform;
@@ -181,7 +182,7 @@ const config: Config = {
 
   // A map from regular expressions to paths to transformers
   transform: {
-    ...tsJestTransformCfg
+    ...tsJestTransformCfg,
   },
 
   // An array of regexp pattern strings that are matched against all source file paths, matched files will skip transformation
