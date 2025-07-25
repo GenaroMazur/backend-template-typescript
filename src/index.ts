@@ -5,6 +5,7 @@ import { CloseProcessCallback } from "./utils/closeProcess";
 import MongoConnection from "./infrastructure/database/MongoConnection";
 import RabbitMqConnection from "./infrastructure/queue/RabbitMqConnection";
 import RedisConnection from "./infrastructure/database/RedisConnection";
+import NotFoundController from "./infrastructure/http/NotFound.controller";
 
 const application = Application.instance;
 
@@ -32,5 +33,7 @@ process.on("unhandledRejection", CloseProcessCallback(application));
 process.on("uncaughtException", CloseProcessCallback(application));
 process.on("SIGINT", CloseProcessCallback(application));
 process.on("SIGTERM", CloseProcessCallback(application));
+
+application.Server.application.use(NotFoundController);
 
 application.start().catch(CloseProcessCallback(application));

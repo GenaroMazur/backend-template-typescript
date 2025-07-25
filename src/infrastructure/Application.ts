@@ -1,5 +1,9 @@
 import ApplicationModule from "../domain/interfaces/ApplicationModule";
 import { logger } from "../utils/logger";
+import RedisConnection from "./database/RedisConnection";
+import MongoConnection from "./database/MongoConnection";
+import RabbitMqConnection from "./queue/RabbitMqConnection";
+import Server from "./Server";
 
 export default class Application implements ApplicationModule {
     private static _instance: Application | null = null;
@@ -12,10 +16,10 @@ export default class Application implements ApplicationModule {
 
     private constructor() {}
 
-    public RedisConnection: null | ApplicationModule = null;
-    public MongoConnection: null | ApplicationModule = null;
-    public RabbitMQConnection: null | ApplicationModule = null;
-    public Server: null | ApplicationModule = null;
+    public RedisConnection: null | RedisConnection = null;
+    public MongoConnection: null | MongoConnection = null;
+    public RabbitMQConnection: null | RabbitMqConnection = null;
+    public Server: null | Server = null;
 
     public async start(): Promise<void> {
         logger.debug("Starting application...");
