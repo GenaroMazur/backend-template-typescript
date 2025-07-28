@@ -4,6 +4,7 @@ import express, { Application } from "express";
 import helmet from "helmet";
 import cors from "cors";
 import morgan from "morgan";
+import { MetricsMiddleware } from "./http/middlewares/Metrics.middleware";
 
 export default class Server {
     public readonly http: http;
@@ -13,6 +14,7 @@ export default class Server {
         this.http = new http();
         this.application = express();
 
+        this.application.use(MetricsMiddleware);
         this.application.use(express.json());
         this.application.use(express.urlencoded({ extended: true }));
         this.application.use(cors());

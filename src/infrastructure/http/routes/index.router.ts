@@ -1,6 +1,9 @@
 import { Router } from "express";
+import { MetricsController } from "../controllers/Metrics.controller";
 
 const indexRouter = Router();
+
+indexRouter.get("/metrics", MetricsController);
 
 /**
  * @swagger
